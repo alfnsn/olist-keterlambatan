@@ -1,0 +1,36 @@
+table Kalender
+	lineageTag: 6a28ddc2-e360-5de5-b73e-d7beb6f7f294
+	dataCategory: Time
+
+	column Tanggal
+		dataType: dateTime
+		isKey
+		formatString: d mmm yyyy
+		lineageTag: f5ba314e-543d-5a1a-815d-e7254e81d730
+		summarizeBy: none
+		sourceColumn: Tanggal
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Bulan
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 1d3985c6-e9c3-5fa6-a77d-e43dce85ca19
+		summarizeBy: none
+		sourceColumn: Bulan
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Kalender = m
+		mode: import
+		source =
+				let
+					Awal = #date(2016, 9, 1),
+					Hari = Duration.Days(#date(2018, 8, 31) - Awal) + 1,
+					Daftar = List.Dates(Awal, Hari, #duration(1, 0, 0, 0)),
+					Tabel = Table.FromList(Daftar, Splitter.SplitByNothing(), {"Tanggal"}),
+					Tipe = Table.TransformColumnTypes(Tabel, {{"Tanggal", type date}}),
+					Hasil = Table.AddColumn(Tipe, "Bulan", each Date.StartOfMonth([Tanggal]), type date)
+				in
+					Hasil
+

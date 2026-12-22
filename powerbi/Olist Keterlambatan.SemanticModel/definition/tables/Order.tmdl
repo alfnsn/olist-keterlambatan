@@ -1,0 +1,142 @@
+table Order
+	lineageTag: 4adfbac2-b467-5fc6-858e-f2a7eaf4c084
+
+	measure 'Order Terkirim' = COUNTROWS('Order')
+		formatString: #,0
+		lineageTag: d66c4ee3-392d-5b88-9e29-6ea908582e72
+
+	measure 'Order Telat' = CALCULATE([Order Terkirim], KEEPFILTERS('Order'[telat] > 0))
+		formatString: #,0
+		lineageTag: d5d43bde-b3a5-5985-93b8-953b390bb4b6
+
+	measure '% Telat' = DIVIDE([Order Telat], [Order Terkirim])
+		formatString: 0.0%
+		lineageTag: b768d2b5-cd0b-599d-8244-0f6693aebb0a
+
+	measure 'Rata-rata Review' = AVERAGE('Order'[skor])
+		formatString: 0.00
+		lineageTag: 4c7ff082-bd87-53db-a13e-c017562fc39a
+
+	measure '% Review Buruk' = DIVIDE(CALCULATE(COUNT('Order'[skor]), KEEPFILTERS('Order'[skor] <= 2)), COUNT('Order'[skor]))
+		formatString: 0.0%
+		lineageTag: 3a6c67b2-3a00-5dff-aec9-db56b9641133
+
+	measure '% Review Sebelum Sampai' = DIVIDE(CALCULATE(COUNT('Order'[skor]), KEEPFILTERS('Order'[review_sebelum_sampai] = 1)), COUNT('Order'[skor]))
+		formatString: 0.0%
+		lineageTag: 5a3310d5-860b-5c48-ab57-e79a20288e39
+
+	measure 'Nilai Order Telat' = CALCULATE(SUM('Order'[nilai_barang]), KEEPFILTERS('Order'[telat] > 0))
+		formatString: \R\$\ #,0
+		lineageTag: df2bd3eb-ea1a-5c2a-9914-5c2d918cd7d7
+
+	measure 'Telat karena Kurir' = CALCULATE([Order Terkirim], KEEPFILTERS('Order'[penyebab] = "kurir"))
+		formatString: #,0
+		lineageTag: 2a2a3b30-31d0-5576-8491-0f0a14dfe790
+
+	measure 'Telat karena Seller' = CALCULATE([Order Terkirim], KEEPFILTERS('Order'[penyebab] = "seller"))
+		formatString: #,0
+		lineageTag: 1f275c77-2dd0-5a65-9bad-256afc71b62f
+
+	column order_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: c5bc38bc-8de2-5404-9eb8-1acc4110f8a5
+		summarizeBy: none
+		sourceColumn: order_key
+
+	column tanggal_beli
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		lineageTag: a0c330c4-8318-583b-924a-2cc504c6d3f4
+		summarizeBy: none
+		sourceColumn: tanggal_beli
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column negara_bagian
+		dataType: string
+		lineageTag: f1e95a23-9e08-50f0-af27-514cd18e9265
+		summarizeBy: none
+		sourceColumn: negara_bagian
+
+	column kategori
+		dataType: string
+		lineageTag: a62515ca-e9f0-592b-8f2a-720bc78ec5f2
+		summarizeBy: none
+		sourceColumn: kategori
+
+	column telat
+		dataType: int64
+		formatString: 0
+		lineageTag: 2369e557-2c77-54ca-a669-c8007a965741
+		summarizeBy: none
+		sourceColumn: telat
+
+	column kelompok
+		dataType: string
+		lineageTag: 9bdad6a8-f6ef-5a71-89e6-f8ffdbd6da3e
+		summarizeBy: none
+		sourceColumn: kelompok
+
+	column penyebab
+		dataType: string
+		lineageTag: 9e18e713-2d1e-5a0a-bd6c-76a6b0981256
+		summarizeBy: none
+		sourceColumn: penyebab
+
+	column selisih_serah
+		dataType: int64
+		formatString: 0
+		lineageTag: f55035fc-76db-585e-a658-fa642f7771af
+		summarizeBy: none
+		sourceColumn: selisih_serah
+
+	column seller_lewat_batas
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 24f48a94-4d53-5b72-ba4d-6091465e6a05
+		summarizeBy: none
+		sourceColumn: seller_lewat_batas
+
+	column skor
+		dataType: double
+		formatString: 0.00
+		lineageTag: 14b241d2-80eb-51bb-b968-3b5e53e72acc
+		summarizeBy: none
+		sourceColumn: skor
+
+	column survei_vs_estimasi
+		dataType: int64
+		formatString: 0
+		lineageTag: ff676962-13d0-5911-8201-4809004a48d9
+		summarizeBy: none
+		sourceColumn: survei_vs_estimasi
+
+	column review_sebelum_sampai
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ed0aad3-9b4d-5915-a8ff-bb41f86ee7c0
+		summarizeBy: none
+		sourceColumn: review_sebelum_sampai
+
+	column nilai_barang
+		dataType: double
+		formatString: \R\$\ #,0
+		lineageTag: 98e4605b-fc35-573b-b3f8-a3f8e713ba09
+		summarizeBy: none
+		sourceColumn: nilai_barang
+
+	partition Order = m
+		mode: import
+		source =
+				let
+					Sumber = Csv.Document(File.Contents(FolderMart & "order.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Judul = Table.PromoteHeaders(Sumber, [PromoteAllScalars = true]),
+					Tipe = Table.TransformColumnTypes(Judul, {{"order_key", Int64.Type}, {"tanggal_beli", type date}, {"negara_bagian", type text}, {"kategori", type text}, {"telat", Int64.Type}, {"kelompok", type text}, {"penyebab", type text}, {"selisih_serah", Int64.Type}, {"seller_lewat_batas", Int64.Type}, {"skor", type number}, {"survei_vs_estimasi", Int64.Type}, {"review_sebelum_sampai", Int64.Type}, {"nilai_barang", type number}}, "en-US")
+				in
+					Tipe
+

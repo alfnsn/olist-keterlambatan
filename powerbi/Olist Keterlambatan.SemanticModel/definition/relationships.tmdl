@@ -1,0 +1,8 @@
+relationship cc0fc878-dd33-5ce4-8a59-e5a75f0e212a
+	fromColumn: Kiriman.order_key
+	toColumn: Order.order_key
+
+relationship d509204d-fecd-5f22-929f-53ad6214846e
+	fromColumn: Order.tanggal_beli
+	toColumn: Kalender.Tanggal
+

@@ -1,0 +1,74 @@
+table Kiriman
+	lineageTag: 7677fce7-972d-5a87-ab8c-6bd2783d3f64
+
+	measure 'Jumlah Kiriman' = COUNTROWS(Kiriman)
+		formatString: #,0
+		lineageTag: 1fbe5b38-891d-52f9-9732-5c48d7886a11
+
+	measure 'Kiriman Telat' = CALCULATE([Jumlah Kiriman], KEEPFILTERS('Order'[telat] > 0))
+		formatString: #,0
+		lineageTag: 48b74c5f-058a-5c16-887e-bdd75f02aadc
+
+	measure '% Kiriman Telat' = DIVIDE([Kiriman Telat], [Jumlah Kiriman])
+		formatString: 0.0%
+		lineageTag: a777a88d-cce4-5552-83b5-5598bd8b583a
+
+	measure 'Kiriman Telat karena Seller' = CALCULATE([Jumlah Kiriman], KEEPFILTERS('Order'[penyebab] = "seller"))
+		formatString: #,0
+		lineageTag: 42c5020c-c99e-5331-821b-689392263a7f
+
+	measure 'Kiriman Telat karena Kurir' = CALCULATE([Jumlah Kiriman], KEEPFILTERS('Order'[penyebab] = "kurir"))
+		formatString: #,0
+		lineageTag: b88828ac-ffb2-58ba-a392-cea847534142
+
+	measure 'Nilai Kiriman Telat' = CALCULATE(SUM(Kiriman[nilai_barang]), KEEPFILTERS('Order'[telat] > 0))
+		formatString: \R\$\ #,0
+		lineageTag: 5fea7a7c-375f-5ec7-800a-7dc3d22f70bd
+
+	measure 'Nilai Telat karena Seller' = CALCULATE(SUM(Kiriman[nilai_barang]), KEEPFILTERS('Order'[penyebab] = "seller"))
+		formatString: \R\$\ #,0
+		lineageTag: 82a31662-ed9b-59c3-b650-9ac97435231a
+
+	column order_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 89fdef5d-84cb-550b-8925-d9d3a1f4089b
+		summarizeBy: none
+		sourceColumn: order_key
+
+	column seller_id
+		dataType: string
+		lineageTag: 3a37b74d-6a5c-5277-b889-a4a3aa529fdc
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column asal
+		dataType: string
+		lineageTag: de38f05a-5aee-53e5-8473-57d27d9bbc04
+		summarizeBy: none
+		sourceColumn: asal
+
+	column rute
+		dataType: string
+		lineageTag: 965a9dd9-5fbe-5802-977d-4a70beae4a97
+		summarizeBy: none
+		sourceColumn: rute
+
+	column nilai_barang
+		dataType: double
+		formatString: \R\$\ #,0
+		lineageTag: 3c9afb84-8f20-584d-9e49-2378f38e7084
+		summarizeBy: none
+		sourceColumn: nilai_barang
+
+	partition Kiriman = m
+		mode: import
+		source =
+				let
+					Sumber = Csv.Document(File.Contents(FolderMart & "kiriman.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Judul = Table.PromoteHeaders(Sumber, [PromoteAllScalars = true]),
+					Tipe = Table.TransformColumnTypes(Judul, {{"order_key", Int64.Type}, {"seller_id", type text}, {"asal", type text}, {"rute", type text}, {"nilai_barang", type number}}, "en-US")
+				in
+					Tipe
+

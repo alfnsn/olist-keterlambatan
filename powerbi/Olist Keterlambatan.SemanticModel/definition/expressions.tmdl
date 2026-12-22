@@ -1,0 +1,5 @@
+expression FolderMart = "D:\olist-keterlambatan\data\mart\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4490e80d-77a8-5b90-a3bf-aa968f8010ef
+
+	annotation PBI_ResultType = Text
+

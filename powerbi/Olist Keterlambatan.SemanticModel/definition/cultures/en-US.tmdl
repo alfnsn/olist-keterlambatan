@@ -1,0 +1,231 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "kiriman.rute": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kiriman",
+			          "ConceptualProperty": "rute"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rute": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "kiriman.jumlah_kiriman": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kiriman",
+			          "ConceptualProperty": "Jumlah Kiriman"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kiriman": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Order": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "kiriman.kiriman_telat": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kiriman",
+			          "ConceptualProperty": "Kiriman Telat"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Telat": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "kiriman.kiriman_telat1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kiriman",
+			          "ConceptualProperty": "% Kiriman Telat"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% telat": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "kiriman.kiriman_telat_karena_kurir": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kiriman",
+			          "ConceptualProperty": "Kiriman Telat karena Kurir"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Krn kurir": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "kiriman.seller_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kiriman",
+			          "ConceptualProperty": "seller_id"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Seller": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "kiriman.asal": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kiriman",
+			          "ConceptualProperty": "asal"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Asal": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "kiriman.nilai_kiriman_telat": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kiriman",
+			          "ConceptualProperty": "Nilai Kiriman Telat"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Nilai telat": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "kiriman.kiriman_telat_karena_seller": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kiriman",
+			          "ConceptualProperty": "Kiriman Telat karena Seller"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Telat krn seller": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "kiriman.nilai_telat_karena_seller": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kiriman",
+			          "ConceptualProperty": "Nilai Telat karena Seller"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Nilai telat krn seller": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

@@ -1,0 +1,8 @@
+tabel,baris,id_unik,nilai_kosong,kolom_kosong,tanggal_awal,tanggal_akhir
+orders,99441,99441,2965,order_delivered_customer_date,2016-09-04 21:15:19,2018-10-17 17:30:18
+orders (delivered),96478,96478,8,order_delivered_customer_date,2016-09-15 12:16:38,2018-08-29 15:00:37
+order_items,112650,98666,0,shipping_limit_date,2016-09-19 00:15:34,2020-04-09 22:35:08
+order_reviews,99224,98673,0,review_score,2016-10-02 00:00:00,2018-08-31 00:00:00
+customers,99441,99441,0,customer_state,,
+sellers,3095,3095,0,seller_state,,
+products,32951,32951,610,product_category_name,,
